@@ -1,0 +1,80 @@
+# ESSAIM — Caddy : HTTPS automatique (Let's Encrypt), PWA et relais.
+# Aucun journal d'accès : Caddy n'en écrit pas tant qu'on n'ajoute pas « log ».
+# Tout le site (appli, relais, téléchargements), partagé par les adresses ci-dessous.
+(essaim) {
+	encode zstd gzip
+
+	# Relais temps réel (WebSocket) et test de vie.
+	handle /ws {
+		reverse_proxy server:8787
+	}
+	handle /health {
+		reverse_proxy server:8787
+	}
+	# Avions et hélicos (le serveur interroge les sources ADS-B ouvertes).
+	handle /ciel {
+		reverse_proxy server:8787
+	}
+	# Trafic routier (Bison Futé, relu par le serveur).
+	handle /trafic {
+		reverse_proxy server:8787
+	}
+	# Points utiles (OpenStreetMap, relus par le serveur).
+	handle /poi {
+		reverse_proxy server:8787
+	}
+
+	# APK Android : téléchargement direct.
+	@apk path /telecharger/*.apk
+	handle @apk {
+		root * /srv-dl
+		uri strip_prefix /telecharger
+		header Content-Type application/vnd.android.package-archive
+		header Content-Disposition "attachment; filename=essaim.apk"
+		file_server
+	}
+	# Page de téléchargement.
+	redir /telecharger /telecharger/ 308
+	# Page de confidentialité.
+	redir /privacy /privacy/ 308
+	redir /confidentialite /privacy/ 308
+	redir /confidentialite/ /privacy/ 308
+
+	handle {
+		root * /srv
+		# Le service worker doit toujours être relu.
+		@sw path /sw.js /registerSW.js /manifest.webmanifest
+		header @sw Cache-Control "no-cache"
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		# Liens d'invitation (/r#...) et autres chemins : on sert l'appli.
+		try_files {path} {path}/index.html /index.html
+		file_server
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "geolocation=(self), microphone=(self), camera=(self)"
+		# Filet de sécurité contre l'injection de code (XSS) : scripts du site seulement.
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.openfreemap.org https://data.geopf.fr https://s3.amazonaws.com; font-src 'self' data:; connect-src 'self' wss://essaim-app.fr wss://144-24-193-146.sslip.io https://tiles.openfreemap.org https://data.geopf.fr https://s3.amazonaws.com https://api.open-meteo.com https://valhalla1.openstreetmap.de https://routing.openstreetmap.de; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		X-Frame-Options "DENY"
+		-Server
+	}
+}
+
+# Adresse principale.
+{$DOMAIN} {
+	import essaim
+}
+
+# Anciennes adresses : elles continuent de tout servir (liens déjà envoyés, APK déjà installés).
+{$ALT_DOMAINS} {
+	import essaim
+}
+
+# Autres noms (www, .com) : redirection vers l'adresse principale.
+{$REDIRECT_DOMAINS} {
+	redir https://{$DOMAIN}{uri} 308
+}

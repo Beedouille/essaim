@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060509">
+<meta name="description" content="Carte collaborative et coordination de groupe. Personne ne reste derrière.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>ESSAIM</title>
+</head>
+<body>
+<div id="map"></div>
+<canvas id="fx"></canvas>
+<div id="fog"></div>
+<div id="flash"></div>
+
+<header id="top">
+  <button class="gpill" id="gpill" data-act="groups" aria-label="Changer de groupe"><span class="dot"></span><span class="gp-n" id="gp-n">Groupe</span><span class="coord" id="gp-s"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <span class="sp"></span>
+  <span class="wx coord cut" id="st-wx">—</span>
+  <button class="topb cut menub" id="menu-b" data-act="menu-open" aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="n" id="menu-n" hidden></span></button>
+</header>
+<div id="evbar" aria-live="polite"></div>
+<div id="fabs">
+  <button class="fab" id="fab-msg" data-act="fab-msg" aria-label="Messages" title="Messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span class="n" id="fab-msg-n" hidden></span></button>
+  <button class="fab" id="fab-ev" data-act="fab-ev" aria-label="Événements" title="Événements"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/></svg><span class="n" id="fab-ev-n" hidden></span></button>
+  <button class="fab" data-act="recenter" aria-label="Me recentrer" title="Me recentrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+  <button class="fab" data-act="compass" aria-label="Boussole" title="Boussole"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></button>
+</div>
+<div id="pickbar" aria-live="polite"></div>
+<div id="banner" aria-live="polite"></div>
+<div id="net" class="coord cut" role="status">HORS LIGNE · RECONNEXION…</div>
+<div id="dock" aria-label="Actions rapides"></div>
+<button class="fab" id="restore" data-act="full" aria-label="Réafficher l'interface"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+<div id="scrim" data-act="menu-close"></div>
+<aside id="sheet" data-state="peek" aria-label="Menu">
+  <div id="dr-head"><button class="btn g sm" id="dr-back" data-act="back" hidden>←</button><h2 id="dr-t">Menu</h2><button class="btn g sm" data-act="menu-close" aria-label="Fermer le menu">✕</button></div>
+  <div id="body"></div>
+</aside>
+<div id="cmp" role="dialog" aria-label="Boussole"></div>
+<div id="ovl" role="dialog" aria-label="Photo"></div>
+<input type="file" id="f-photo" accept="image/*" capture="environment" hidden>
+<input type="file" id="f-plan" accept="image/*,application/pdf" hidden>
+<input type="file" id="f-gpx" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="msgpop" aria-live="polite"></div>
+<div id="pingflash" role="alert"></div>
+<section id="scr" class="screen" aria-label="Écran"></section>
+<div id="wiped"><div><h1>GROUPE EFFACÉ</h1><p class="mut" id="wiped-t">Positions, messages, trajets et signalements ont été supprimés de ce téléphone.<br>Le serveur n'en avait jamais gardé de copie lisible.</p><p><button class="btn p" id="reload">Continuer</button></p></div></div>
+<section id="login" aria-label="Connexion"></section>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060509">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Confidentialité d'ESSAIM : ce que nous voyons, ce que nous gardons, ce que nous ne pouvons pas faire, et nos limites. Liberté d'expression, contre la censure et la collecte de données.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Confidentialité · ESSAIM</title>
+</head>
+<body>
+<main class="dl pv">
+  <header class="dl-head">
+    <a href="/" aria-label="Retour à ESSAIM"><svg viewBox="0 0 120 120" aria-hidden="true" class="sym"><path d="M92 16 104 28 92 40 80 28Z" fill="#ff2e93"/><g fill="#f3edf6"><circle cx="82.7" cy="52.3" r="6.5"/><circle cx="67.7" cy="37.3" r="6.5"/><circle cx="74.1" cy="74.7" r="5.5"/><circle cx="45.3" cy="45.9" r="5.5"/><circle cx="65.5" cy="97.1" r="4.5"/><circle cx="22.9" cy="54.5" r="4.5"/><circle cx="48.2" cy="71.8" r="4.5"/></g></svg></a>
+    <h1>ESSAIM</h1>
+    <p class="lbl slogan">Confidentialité</p>
+    <p class="intro">Ce que nous voyons, ce que nous gardons, ce que nous ne pourrons jamais faire, et ce que nous ne pouvons pas empêcher. Sans jargon juridique, et sans rien embellir.</p>
+    <p class="coord">MISE À JOUR : 26 NOVEMBRE 2026</p>
+  </header>
+
+  <section class="card manifeste">
+    <p class="lbl hot">Notre position</p>
+    <h2>Libre de parler, libre de se rassembler</h2>
+    <p>ESSAIM existe pour que les gens puissent se retrouver, s'organiser et se protéger les uns les autres, en manif, en festival ou en montagne. Nous défendons sans réserve la <strong>liberté d'expression</strong>, la <strong>liberté de réunion</strong> et la <strong>communication libre</strong>. Nous sommes <strong>contre la censure</strong> et <strong>contre la collecte de données</strong>.</p>
+    <p>C'est pour ça que l'appli est construite, jusque dans ses entrailles, pour que nous ne puissions <strong>pas</strong> lire ce que vous vous dites, ni savoir où vous êtes. Pas de promesse en l'air : une conception où ces données ne nous arrivent jamais en clair. On ne peut pas vendre, livrer ou laisser fuiter ce qu'on n'a pas.</p>
+    <p style="margin:0">ESSAIM est un projet bénévole. Il est et sera toujours <strong>gratuit</strong>. Pas de publicité, pas de revente, pas de mesure d'audience, pas de cookies, pas de traqueurs.</p>
+  </section>
+
+  <nav class="card" aria-label="Sommaire">
+    <p class="lbl">Sommaire</p>
+    <ul>
+      <li><a href="#jamais">Ce que nous ne pourrons jamais faire</a></li>
+      <li><a href="#groupes">Groupes privés</a></li>
+      <li><a href="#serveur">Ce que le serveur voit et garde</a></li>
+      <li><a href="#public">Ce qui est public</a></li>
+      <li><a href="#comptes">Comptes et pseudos</a></li>
+      <li><a href="#telephone">Sur ton téléphone</a></li>
+      <li><a href="#tiers">Services extérieurs</a></li>
+      <li><a href="#autorites">Demandes des autorités</a></li>
+      <li><a href="#limites">Nos limites, en toute franchise</a></li>
+      <li><a href="#conseils">Conseils pour te protéger</a></li>
+      <li><a href="#droits">Tes droits</a></li>
+    </ul>
+  </nav>
+
+  <section class="card" id="jamais">
+    <h2>Ce que nous ne pourrons jamais faire</h2>
+    <ul>
+      <li><strong>Lire tes messages de groupe</strong>, tes photos, tes messages vocaux, tes signalements de groupe : ils sont chiffrés sur ton téléphone avant de partir, et seuls les membres du groupe ont la clé.</li>
+      <li><strong>Voir où tu es</strong> quand tu partages ta position avec ton groupe : elle aussi est chiffrée de bout en bout.</li>
+      <li><strong>Savoir qui tu es</strong> : pas d'email, pas de numéro de téléphone, pas de nom réel. Juste un pseudo que tu choisis.</li>
+      <li><strong>Retrouver ton historique</strong> : nous ne gardons aucun journal de connexion, aucun historique de positions, aucune archive des groupes.</li>
+      <li><strong>Lire la clé d'un groupe</strong> : elle circule par le QR code ou le lien d'invitation, dans la partie de l'adresse que les navigateurs n'envoient jamais au serveur.</li>
+      <li><strong>Te profiler, te cibler, te revendre</strong> : il n'y a rien à exploiter, et nous ne le ferions pas.</li>
+    </ul>
+    <p style="margin:0">Nous nous engageons à ne jamais ajouter de porte dérobée, de mesure d'audience ou de publicité.</p>
+  </section>
+
+  <section class="card" id="groupes">
+    <h2>Groupes privés : chiffrés de bout en bout</h2>
+    <p>Tout ce qui se passe dans un groupe (messages, photos floutées, messages vocaux, positions, trajet, ralliements, signalements, sondages) est chiffré sur le téléphone de l'auteur avec des outils éprouvés (bibliothèque libsodium : XChaCha20-Poly1305, signatures Ed25519), puis envoyé au relais, qui ne fait que le transmettre aux autres membres.</p>
+    <ul>
+      <li>Chaque message est <strong>signé</strong> par son auteur : personne, pas même le serveur, ne peut en fabriquer un faux au nom de quelqu'un.</li>
+      <li>Quand l'orga <strong>exclut</strong> un membre, ou quand quelqu'un <strong>quitte</strong> le groupe, la clé est renouvelée : l'ancien membre ne peut plus rien lire.</li>
+      <li>Chaque membre voit <strong>combien d'appareils sont branchés</strong> sur le groupe. S'il y en a plus que de membres, l'appli prévient : quelqu'un lit peut-être sans s'être présenté. L'orga peut alors renouveler la clé.</li>
+      <li>Un groupe et tout son contenu <strong>s'effacent à la fin</strong> de l'événement prévu (au plus 4 jours).</li>
+    </ul>
+    <p style="margin:0">On ne voit la position que des personnes qui ont accepté de la partager, pour la durée qu'elles ont choisie. Le partage se coupe à tout moment.</p>
+  </section>
+
+  <section class="card" id="serveur">
+    <h2>Ce que le serveur voit et garde</h2>
+    <p>Notre serveur (un « relais ») est hébergé en France, à Marseille, chez Oracle Cloud. Il n'écrit <strong>aucun journal</strong> : ni le relais, ni le serveur web qui gère le HTTPS. Voici tout ce qui passe par lui.</p>
+    <table class="tbl">
+      <thead><tr><th>Donnée</th><th>Ce que le serveur en voit</th><th>Combien de temps</th></tr></thead>
+      <tbody>
+        <tr><td>Messages et positions de groupe</td><td>Des paquets chiffrés illisibles, leur taille et leur heure d'arrivée, et un identifiant de salon tiré de la clé (impossible de remonter à la clé).</td><td>En mémoire vive seulement. Les 200 derniers paquets d'un groupe (pour ceux qui ont perdu le réseau), et la dernière position chiffrée de chacun, jusqu'à son expiration. Effacés à la fin du groupe. Jamais écrits sur disque.</td></tr>
+        <tr><td>Ton adresse IP</td><td>Comme pour tout site internet, le serveur voit l'adresse IP de ta connexion. Il s'en sert seulement pour bloquer les abus (trop de connexions ou de créations depuis la même adresse).</td><td>En mémoire vive, oubliée une heure après ta déconnexion. Jamais écrite, jamais reliée à un pseudo.</td></tr>
+        <tr><td>Nombre d'appareils par groupe</td><td>Combien de connexions sont branchées sur chaque salon (c'est ce qui permet de repérer une écoute).</td><td>En temps réel seulement.</td></tr>
+        <tr><td>Notifications « appli fermée » (version web)</td><td>L'adresse de notification fournie par Apple, Google ou Mozilla, et la liste des salons qui t'intéressent (identifiants opaques, sans nom de groupe). Le contenu de la notification est générique (« Nouvelle activité ») et chiffré.</td><td>En mémoire vive, oubliée après 4 jours sans connexion ou à la fin du groupe.</td></tr>
+        <tr><td>Avions, trafic, points utiles</td><td>Une zone approximative, arrondie sur ton téléphone avant l'envoi : environ 10 km pour les avions et le trafic, 2 km pour les points utiles. Jamais ta position précise.</td><td>Réponses gardées en cache (quelques minutes à 12 h), sans savoir qui les a demandées.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:0">Les seules choses que le serveur écrit sur disque sont listées plus bas : les <a href="#public">événements publics</a> jusqu'à leur fin, les <a href="#comptes">comptes organisateurs</a> facultatifs, et la liste des administrateurs.</p>
+  </section>
+
+  <section class="card" id="public">
+    <h2>Ce qui est public, par nature</h2>
+    <p>Certaines fonctions sont publiques <strong>exprès</strong>, pour que l'information circule. L'appli le dit avant que tu publies.</p>
+    <table class="tbl">
+      <thead><tr><th>Fonction</th><th>Qui peut le voir</th><th>Combien de temps</th></tr></thead>
+      <tbody>
+        <tr><td>Événements publics (manifs globales)</td><td><strong>Tout le monde, police comprise.</strong> Titre, dates, ville, trajet, ralliements, horaires, infos, chat public et signalements publics ne sont pas chiffrés. Le chat affiche le pseudo que tu choisis.</td><td>Infos de l'événement gardées sur le serveur jusqu'à sa fin, puis effacées. Chat et signalements en mémoire vive seulement (15 min pour un signalement).</td></tr>
+        <tr><td>« Je participe »</td><td>Seul le nombre est affiché. Le serveur garde un identifiant propre à chaque événement, impossible à relier à ton compte, à tes groupes ou à tes autres événements.</td><td>Jusqu'à la fin de l'événement.</td></tr>
+        <tr><td>Carte du cortège (volontaire)</td><td>Le serveur reçoit seulement une case d'environ 150 m, sans pseudo ni identifiant. Il n'affiche que les cases où se trouvent au moins 5 personnes.</td><td>Oubliée au bout de 2 minutes. Aucun historique.</td></tr>
+        <tr><td>Alerte MEDIC</td><td>Tous les medics proches : l'endroit exact et la note que tu écris, sans nom.</td><td>90 minutes au plus.</td></tr>
+        <tr><td>Événements non listés</td><td>Toute personne qui a le lien ou le QR code. « Non listé » ne veut pas dire secret : une adresse simple peut se deviner.</td><td>Jusqu'à la fin de l'événement.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:0">Les espaces publics sont modérés (contre le spam et les fausses alertes) par les organisateurs et par l'équipe ESSAIM. Les groupes privés ne peuvent pas l'être par nous : nous ne pouvons pas les lire.</p>
+  </section>
+
+  <section class="card" id="comptes">
+    <h2>Comptes et pseudos</h2>
+    <h3>Ton compte ESSAIM (obligatoire)</h3>
+    <p>Un pseudo et un code à 4 chiffres. Il existe <strong>uniquement sur ton téléphone</strong>, dans un coffre chiffré par ton code. Le serveur ne le connaît pas. Ton identité est une paire de clés créée sur ton téléphone.</p>
+    <h3>Compte organisateur (facultatif)</h3>
+    <p>Seulement pour créer des événements publics. Le serveur garde, dans un fichier : ton pseudo d'organisateur, une <strong>clé publique</strong> calculée à partir de ton code à 6 chiffres, la date de création, et un éventuel statut « suspendu ». <strong>Jamais ton code</strong>, ni email, ni numéro, ni adresse IP. Ton pseudo n'apparaît sur tes événements que si tu le choisis. Tu peux supprimer ce compte à tout moment depuis ton profil.</p>
+    <h3>Administrateurs</h3>
+    <p style="margin:0">La liste des administrateurs (identifiant et clé publique, jamais de mot de passe) est gardée sur le serveur.</p>
+  </section>
+
+  <section class="card" id="telephone">
+    <h2>Sur ton téléphone</h2>
+    <ul>
+      <li>Tes groupes, ta carte perso (wifi, caméras, épingles) et ton profil sont dans le <strong>coffre chiffré</strong> par ton code.</li>
+      <li><strong>« Rester connecté »</strong> garde la clé du coffre sur le téléphone, pour 30 jours au plus : quelqu'un qui a ton téléphone déverrouillé ouvre alors ESSAIM sans code. Tu peux le couper dans ton profil.</li>
+      <li>Le <strong>code de panique</strong>, tapé à la place de ton code, efface tout sans rien montrer de spécial. Après 10 codes faux, le compte est effacé. « Tout effacer » vide aussi la session et le cache de la carte.</li>
+      <li>La carte garde en cache les morceaux de carte déjà affichés (14 jours au plus), pour marcher quand le réseau sature.</li>
+      <li>L'écran de connexion affiche les pseudos des comptes présents sur ce téléphone.</li>
+      <li>Dans l'appli Android : pas de sauvegarde automatique des données, captures d'écran bloquées, contenu des notifications masqué sur l'écran verrouillé.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="tiers">
+    <h2>Services extérieurs</h2>
+    <p>Nous n'utilisons que des services gratuits et ouverts, sans compte ni traceur. Mais certains reçoivent des informations quand ton téléphone les contacte directement : nous préférons te le dire.</p>
+    <table class="tbl">
+      <thead><tr><th>Service</th><th>Pour quoi</th><th>Ce qu'il reçoit</th></tr></thead>
+      <tbody>
+        <tr><td>OpenFreeMap</td><td>Fond de carte</td><td>La zone que tu regardes, et ton adresse IP.</td></tr>
+        <tr><td>IGN Géoplateforme</td><td>Photos aériennes</td><td>La zone que tu regardes, et ton adresse IP.</td></tr>
+        <tr><td>Amazon Web Services</td><td>Relief</td><td>La zone que tu regardes, et ton adresse IP.</td></tr>
+        <tr><td>Open-Meteo</td><td>Météo, altitude</td><td>Ta position arrondie à environ 1 km (météo), ou les points d'un tracé (profil d'altitude), et ton adresse IP.</td></tr>
+        <tr><td>FOSSGIS (openstreetmap.de)</td><td>Itinéraires à pied</td><td>Seulement quand tu demandes un itinéraire : le point de départ et d'arrivée exacts, et ton adresse IP.</td></tr>
+        <tr><td>Apple, Google, Mozilla</td><td>Notifications appli fermée</td><td>Qu'une notification t'est envoyée, à une heure donnée. Pas son contenu.</td></tr>
+        <tr><td>Oracle Cloud</td><td>Hébergement du serveur, en France</td><td>Le trafic chiffré (HTTPS) vers notre serveur.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:0">Les avions (adsb.lol, adsb.fi, OpenSky), le trafic routier (Bison Futé) et les points utiles (OpenStreetMap / Overpass) sont interrogés <strong>par notre serveur</strong>, pas par ton téléphone : ces services ne voient jamais ton adresse IP. À terme, nous voulons faire de même pour la carte et les itinéraires.</p>
+  </section>
+
+  <section class="card" id="autorites">
+    <h2>Demandes des autorités</h2>
+    <p>Nous ne pouvons fournir que ce qui existe. Pour les groupes privés : <strong>rien de lisible</strong>. Pas de contenu, pas de position, pas d'historique, pas de journal de connexion, pas d'email ni de numéro.</p>
+    <p style="margin:0">Ce qui existe sur le serveur, et que nous pourrions être contraints de remettre : les infos des événements publics en cours, et la liste des comptes organisateurs (pseudo, clé publique, date). Ce que le serveur a en mémoire vive au moment présent (connexions en cours, salons actifs, adresses IP des dernières heures) disparaît dès qu'il redémarre.</p>
+  </section>
+
+  <section class="card limites" id="limites">
+    <h2>Nos limites, en toute franchise</h2>
+    <p>Aucun outil n'est parfait. Voici ce que la conception d'ESSAIM ne peut pas empêcher, ou pas encore.</p>
+    <ul>
+      <li><strong>Le chiffrement n'a pas encore été audité</strong> par des experts extérieurs. Nous utilisons des bibliothèques éprouvées et l'avons testé nous-mêmes, mais garde-le en tête avant un usage où ta sécurité en dépend.</li>
+      <li><strong>Le lien ou le QR code d'invitation contient la clé du groupe.</strong> Quiconque le récupère (capture d'écran, conversation Telegram ou WhatsApp lue par un tiers, téléphone d'un membre) peut lire le groupe. Pour s'en protéger : activer « Valider chaque nouveau membre », partager le QR en vrai ou par Signal, surveiller le nombre d'appareils branchés et renouveler la clé au moindre doute.</li>
+      <li><strong>Un téléphone saisi et analysé</strong> : un code à 4 chiffres arrête un curieux, pas une analyse poussée. Avec une copie complète du téléphone, il peut être retrouvé en quelques minutes. « Rester connecté » rend même le code inutile.</li>
+      <li><strong>Pendant qu'il fonctionne, le serveur sait quelle adresse IP est connectée à quel salon</strong>, sans rien pouvoir lire. S'il était saisi en marche, on pourrait en déduire que des appareils étaient dans le même groupe.</li>
+      <li><strong>Les membres d'un groupe</strong> voient ce que tu y publies, et peuvent le recopier ou le photographier (les captures d'écran sont bloquées dans l'appli Android, pas sur le web).</li>
+      <li><strong>Sur iPhone et dans la version web</strong>, le texte des notifications peut s'afficher sur l'écran verrouillé, selon tes réglages.</li>
+      <li><strong>Les services de carte et d'itinéraire</strong> voient ton adresse IP et la zone consultée (voir plus haut).</li>
+    </ul>
+    <p style="margin:0">Nous publions ces limites parce que ta sécurité vaut mieux qu'un argument commercial. Nous travaillons à les réduire.</p>
+  </section>
+
+  <section class="card" id="conseils">
+    <h2>Conseils pour te protéger</h2>
+    <ul>
+      <li>Pour une manif : groupe avec <strong>validation des membres</strong>, invitation par <strong>QR code en vrai</strong>.</li>
+      <li>Coupe <strong>« Rester connecté »</strong> et définis un <strong>code de panique</strong>.</li>
+      <li>Verrouille ton téléphone avec un code long, pas un schéma.</li>
+      <li>Ne mets dans les espaces publics (événements, MEDIC) rien qui t'identifie.</li>
+      <li>Si le nombre d'appareils branchés dépasse le nombre de membres, préviens l'orga : il renouvelle la clé.</li>
+      <li>Après l'événement, laisse le groupe s'effacer, ou supprime-le.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="droits">
+    <h2>Tes droits</h2>
+    <p>Comme nous ne gardons presque rien sur toi, tu as la main sur presque tout, directement dans l'appli :</p>
+    <ul>
+      <li><strong>Effacer ton compte et tout son contenu</strong> : Mon profil → « Effacer mon compte de ce téléphone », ou le code de panique.</li>
+      <li><strong>Quitter un groupe</strong> : il disparaît de ton téléphone, et la clé est renouvelée pour les autres.</li>
+      <li><strong>Supprimer ton compte organisateur</strong> : Mon profil → Compte organisateur → « Supprimer mon compte ».</li>
+      <li><strong>Retirer ta participation</strong> à un événement : touche de nouveau « Je participe ».</li>
+    </ul>
+    <p style="margin:0">Responsable : le projet bénévole ESSAIM. Données hébergées en France. Pour toute question, ou si tu penses qu'une donnée te concernant est conservée, écris-nous : nous te dirons exactement ce qui existe. Tu peux aussi saisir la CNIL (cnil.fr).</p>
+  </section>
+
+  <footer class="dl-foot">
+    <p><a href="/" style="color:var(--maghot)">Ouvrir ESSAIM</a> · <a href="/telecharger/" style="color:var(--maghot)">Télécharger l'appli</a></p>
+    <p>ESSAIM est et sera toujours gratuit. Liberté d'expression, communication libre. Contre la censure, contre la collecte de données.</p>
+  </footer>
+</main>
+<script type="module" src="/src/privacy/main.ts"></script>
+</body>
+</html>

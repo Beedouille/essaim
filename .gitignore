@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.DS_Store
+!.env.example
+*.tsbuildinfo
+dist-types/
+dev-dist/
+
+# Démo en un seul fichier (générée)
+dist-demo/
+web/dist-demo-fichier/

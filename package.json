@@ -1,0 +1,27 @@
+{
+  "name": "essaim",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -b",
+    "build": "npm run build -w @essaim/server && npm run build -w @essaim/web",
+    "admin:cle": "tsx scripts/admin-cle.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.10",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "license": "AGPL-3.0-only"
+}

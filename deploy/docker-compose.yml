@@ -1,0 +1,49 @@
+# ESSAIM — tout le service : `docker compose up -d` depuis ce dossier.
+# Réglages dans le fichier .env (copie de .env.example).
+services:
+  server:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: server
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      ADMIN_ROOT_ID: ${ADMIN_ROOT_ID:-}
+      ADMIN_ROOT_PK: ${ADMIN_ROOT_PK:-}
+    volumes:
+      # Liste des admins (identifiants + clés publiques, aucun mot de passe).
+      - essaim_data:/data
+    # Aucun journal conservé par Docker.
+    logging:
+      driver: none
+
+  caddy:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: web
+    restart: unless-stopped
+    depends_on: [server]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?Renseigne DOMAIN dans deploy/.env}
+      ALT_DOMAINS: ${ALT_DOMAINS:?Renseigne ALT_DOMAINS dans deploy/.env}
+      REDIRECT_DOMAINS: ${REDIRECT_DOMAINS:?Renseigne REDIRECT_DOMAINS dans deploy/.env}
+    volumes:
+      # Seuls les certificats HTTPS sont gardés sur le disque.
+      # Fichiers à télécharger (APK Android) : deploy/telechargements/
+      - ./telechargements:/srv-dl:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging:
+      driver: none
+
+volumes:
+  essaim_data:
+  caddy_data:
+  caddy_config:

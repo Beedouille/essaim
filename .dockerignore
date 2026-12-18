@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/dist-types
+**/dev-dist
+.git
+deploy/.env
+prototype
+*.log
+.DS_Store
+web/android
+web/ios
+deploy/telechargements

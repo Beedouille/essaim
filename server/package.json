@@ -1,0 +1,25 @@
+{
+  "name": "@essaim/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@essaim/crypto": "*",
+    "@essaim/protocol": "*",
+    "fast-xml-parser": "^5.12.1",
+    "web-push": "^3.6.7",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/web-push": "^3.6.4",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15"
+  },
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "esbuild src/main.ts --bundle --platform=node --format=esm --target=node22 --external:bufferutil --external:utf-8-validate --banner:js=\"import{createRequire}from'module';const require=createRequire(import.meta.url);\" --outfile=dist/main.js",
+    "start": "node dist/main.js"
+  },
+  "license": "AGPL-3.0-only"
+}

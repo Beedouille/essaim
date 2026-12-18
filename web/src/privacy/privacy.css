@@ -1,0 +1,27 @@
+/* ESSAIM — page de confidentialité (complète dl.css). */
+.pv{max-width:760px}
+.pv h2{margin-top:0}
+.pv h3{font:600 15px/1.3 var(--fd);letter-spacing:.06em;text-transform:uppercase;margin:22px 0 8px;color:var(--ink)}
+.pv .card p,.pv .card li{font-size:15px}
+.pv .card ul{margin:0 0 12px;padding-left:20px}
+.pv .card li{margin-bottom:6px}
+.pv .manifeste{box-shadow:inset 3px 0 0 var(--mag);background:linear-gradient(90deg,#ff2e9322,var(--s2) 70%)}
+.pv .manifeste p{font-size:17px;line-height:1.55}
+.pv .limites{box-shadow:inset 3px 0 0 #ff3448}
+.pv nav ul{list-style:none;padding:0;margin:0;columns:2;column-gap:20px}
+.pv nav li{margin:0 0 6px;font-size:14px}
+.pv a{color:var(--maghot)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--line)}
+.tbl th{font:600 11px/1.3 var(--fd);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.tbl td:first-child{font-weight:500;color:var(--ink);width:26%}
+.ok{color:#33e1ff}
+.no{color:#ff8a96}
+@media (max-width:620px){
+  .pv nav ul{columns:1}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl thead{display:none}
+  .tbl tr{padding:8px 0;border-bottom:1px solid var(--line)}
+  .tbl td{border:0;padding:3px 0}
+  .tbl td:first-child{width:100%;font:600 13px var(--fd);letter-spacing:.06em;text-transform:uppercase;color:var(--maghot)}
+}
